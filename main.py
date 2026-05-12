@@ -2,20 +2,22 @@ import shutil
 import os
 import time
 
-# Diretório de origem (o diretório que você deseja fazer backup)
+# Diretório de origem
 diretorio_origem = "C:/Users/Desktop/Downloads"
 
-# Diretório de destino (onde você deseja salvar o backup)
+# Diretório de destino
 diretorio_destino = "D:/PROGRAMAS AUTOMAÇÃO/Backup"
 
-# Nome do arquivo de backup (incluindo data e hora)
-data_hora = time.strftime("Programacao")
-nome_arquivo_backup = f"backup_{data_hora}.zip"
+# Data e hora atual
+data_hora = time.strftime("%Y-%m-%d_%H-%M-%S")
 
-# Caminho completo para o arquivo de backup
-caminho_arquivo_backup = os.path.join(diretorio_destino, nome_arquivo_backup)
+# Nome do backup
+nome_backup = f"backup_{data_hora}"
 
-# Crie um arquivo ZIP para o backup
-shutil.make_archive(caminho_arquivo_backup, 'zip', diretorio_origem)
+# Caminho completo
+caminho_backup = os.path.join(diretorio_destino, nome_backup)
 
-print(f"Backup criado com sucesso em {caminho_arquivo_backup}")
+# Criando backup ZIP
+shutil.make_archive(caminho_backup, 'zip', diretorio_origem)
+
+print(f"✅ Backup criado com sucesso em: {caminho_backup}.zip")
